@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Crawler &amp; Search</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Crawler &amp; Search</h1>
+    <span id="status-badge" class="badge">idle</span>
+  </header>
+
+  <section class="card">
+    <h2>Start a crawl</h2>
+    <form id="crawl-form">
+      <input type="text" id="origin" placeholder="For example, type: https://books.toscrape.com/" autocomplete="off"
+        required>
+      <label>depth
+        <input type="number" id="depth" min="0" max="10" value="2">
+      </label>
+      <button type="submit">Start</button>
+      <button type="button" id="pause-btn">Pause</button>
+      <button type="button" id="resume-btn">Resume</button>
+      <button type="button" id="stop-btn">Stop</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Live state</h2>
+    <div class="grid">
+      <div><strong>Pages crawled</strong>
+        <div id="pages">0</div>
+      </div>
+      <div><strong>Queue</strong>
+        <div id="queue">0/0</div>
+      </div>
+      <div><strong>In-flight</strong>
+        <div id="inflight">0</div>
+      </div>
+      <div><strong>Last rate-limit wait</strong>
+        <div id="ratewait">0 s</div>
+      </div>
+      <div><strong>Frontier pending</strong>
+        <div id="pending">0</div>
+      </div>
+      <div><strong>Fetch errors</strong>
+        <div id="errors">0</div>
+      </div>
+    </div>
+    <div id="back-pressure" class="bp ok">Back-pressure: ok</div>
+    <div class="last-url" id="last-url">&mdash;</div>
+  </section>
+
+  <section class="card">
+    <h2>Search</h2>
+    <form id="search-form">
+      <input type="text" id="q" placeholder="search the live index..." autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <ol id="results"></ol>
+  </section>
+
+  <footer>
+
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

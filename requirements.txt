@@ -1,0 +1,10 @@
+# This project intentionally uses ONLY the Python standard library (>= 3.11).
+# No third-party packages are required to run, test, or develop it.
+#
+# The brief explicitly forbids Scrapy, BeautifulSoup, requests, aiohttp,
+# Whoosh, Lucene, Flask, FastAPI, Django, etc. We honour that constraint by
+# building on:
+#   urllib, http.server, html.parser, sqlite3, threading, queue,
+#   concurrent.futures, json, re, argparse, hashlib, heapq, collections.
+#
+# To run tests: `python -m unittest discover -s tests -v`
